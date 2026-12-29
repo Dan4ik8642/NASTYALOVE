@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 266">
+<defs>
+ <linearGradient id="paper" x2=".35" y2="1">
+ <stop stop-color="#fff5df"/><stop offset=".52" stop-color="#ffdaca"/><stop offset="1" stop-color="#c58394"/>
+ </linearGradient>
+ <linearGradient id="flap" x2=".2" y2="1">
+ <stop stop-color="#fff9eb"/><stop offset=".8" stop-color="#ffdfcf"/><stop offset="1" stop-color="#efafa9"/>
+ </linearGradient>
+ <radialGradient id="wax" cx=".35" cy=".2" r=".8">
+ <stop stop-color="#ff9190"/><stop offset=".47" stop-color="#da394d"/><stop offset=".83" stop-color="#8f142f"/><stop offset="1" stop-color="#ef475e"/>
+ </radialGradient>
+ <linearGradient id="rim" x2=".35" y2="1">
+ <stop stop-color="#ffb099"/><stop offset=".38" stop-color="#c32041"/><stop offset=".79" stop-color="#ff6262"/><stop offset="1" stop-color="#7c0c2e"/>
+ </linearGradient>
+ <filter id="grain"><feTurbulence baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+ <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="1" dy="6" stdDeviation="5" flood-color="#63142a" flood-opacity=".56"/></filter>
+</defs>
+<rect x="4" y="4" width="392" height="258" rx="9" fill="url(#paper)" stroke="#ffedcd" stroke-width="2"/>
+<path d="M7 258L188 119Q200 110 212 119L393 258Q392 262 385 262H13Z" fill="url(#flap)" stroke="#cd9191"/>
+<path d="M15 14H385V251H15Z" fill="none" stroke="#be8051"/>
+<path d="M4 13Q4 4 13 4H387Q396 4 396 13L216 155Q200 168 184 155Z" fill="url(#flap)" stroke="#ffedce" stroke-width="2" filter="url(#shadow)"/>
+<path d="M24 13H376L200 151Z" fill="none" stroke="#cc8c54" stroke-width="1.5"/>
+<path d="M39 18H361L200 145Z" fill="none" stroke="#e1ab74"/>
+<rect x="4" y="4" width="392" height="258" filter="url(#grain)" opacity=".21" style="mix-blend-mode:multiply"/>
+<g transform="translate(200 146)" filter="url(#shadow)">
+<path d="M-41 -8Q-39 -33 -21 -36Q-5 -47 10 -41Q32 -42 37 -23Q47 -12 42 5Q43 30 24 35Q8 47 -8 42Q-32 43 -37 23Q-47 10 -41 -8" fill="url(#rim)" stroke="#9e2338" stroke-width="2"/>
+<circle r="35" fill="url(#wax)" stroke="#ffab91" stroke-width="1.5"/>
+<circle r="31" stroke="#94122c" stroke-width="2" fill="none"/>
+<path d="M0 21C-5 15 -23 5 -21 -8C-20 -20 -6 -21 0 -12C8 -22 22 -18 21 -6C20 6 6 15 0 21" fill="url(#rim)" stroke="#ffb392" stroke-width="1.4" filter="url(#shadow)"/>
+<path d="M-34 -15Q-27 -34 -13 -34M11 38Q24 35 28 30M-17 -8Q-15 -15 -10 -14" fill="none" stroke="#ffe0bd" stroke-width="2.2" stroke-linecap="round"/>
+</g></svg>
