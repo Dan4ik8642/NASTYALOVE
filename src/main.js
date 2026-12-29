@@ -13,7 +13,7 @@ const message = get('section'),
   aura = get('#aura')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const dust = get('#dust').getContext('2d')
-const state = { progress: 0, pulse: 0 }
+const state = { progress: 0, pulse: 0, field: 0, x: 0, y: 0 }
 const pointer = { x: 0, y: 0 },
   mouse = { x: 0, y: 0 }
 let w,
@@ -48,6 +48,24 @@ function resize() {
 }
 resize()
 window.addEventListener('resize', resize)
+// Координаты в пространстве экрана остаются точными при вращении сердца.
+function interact(e) {
+  if (reduced.matches || heart.hidden) return
+  state.x = (2 * e.clientX) / w - 1
+  state.y = 1 - (2 * e.clientY) / h
+  gsap.to(state, { field: 1, duration: 0.12, overwrite: 'auto' })
+}
+function release() {
+  gsap.to(state, { field: 0, duration: 0.65, delay: 0.09, overwrite: 'auto' })
+}
+heart.onpointerdown = interact
+heart.onpointermove = interact
+heart.onpointerleave = release
+heart.onpointercancel = release
+heart.onpointerup = (e) => {
+  if (e.pointerType !== 'mouse') release()
+}
+window.addEventListener('blur', release)
 window.addEventListener('pointermove', (e) => {
   pointer.x = (e.clientX / w) * 2 - 1
   pointer.y = (e.clientY / h) * 2 - 1
@@ -111,6 +129,8 @@ function reveal() {
 }
 open.onclick = reveal
 again.onclick = () => {
+  gsap.killTweensOf(state)
+  state.field = state.pulse = 0
   again.hidden = message.hidden = heart.hidden = true
   state.progress = 0
   dirty = true

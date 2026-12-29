@@ -181,6 +181,8 @@ button svg {
   display: none;
 }
 #heart {
+  touch-action: none;
+  user-select: none;
   top: 35%;
   width: min(72vw, 51dvh);
   height: min(64vw, 45dvh);
