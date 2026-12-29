@@ -281,3 +281,39 @@ p {
     transition: none !important;
   }
 }
+#countdown {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(ellipse at center, #170a19, #070714 48%, #020206);
+  color: #ffdfcd;
+  display: grid;
+  place-items: center;
+}
+#countdown[hidden] {
+  display: none;
+}
+#countdown code {
+  font:
+    500 min(14vw, 15dvh, 92px)/1.2 Consolas,
+    Menlo,
+    monospace;
+  text-shadow: 0 0 0.55em #ff405c55;
+  position: relative;
+}
+#countdown span {
+  color: #ff657e;
+}
+#countdown b {
+  color: #fff3dc;
+}
+#countdown code::after {
+  content: '';
+  position: absolute;
+  top: 13%;
+  left: 103%;
+  height: 74%;
+  width: 0.045em;
+  background: #ff516d;
+  box-shadow: 0 0 0.14em #ff4566;
+}

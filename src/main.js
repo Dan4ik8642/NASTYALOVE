@@ -85,9 +85,13 @@ gsap.ticker.add((_, ms) => {
 })
 
 function reveal() {
-  started = true
   open.disabled = true
   const quiet = reduced.matches
+  const countdown = get('#countdown')
+  const command = countdown.querySelector('code')
+  const digit = command.querySelector('b')
+  countdown.hidden = false
+  gsap.set(command, { opacity: 0 })
   const length = quiet ? 0.12 : world ? 2.45 : 0.48
   const tl = gsap.timeline({
     onUpdate: () => {
@@ -98,8 +102,39 @@ function reveal() {
     autoAlpha: 0,
     scale: quiet ? 1 : 0.86,
     duration: quiet ? 0.1 : 0.55,
-  })
-    .to(state, { progress: 1, duration: length, ease: 'sine.inOut' }, 0)
+  }).fromTo(
+    countdown,
+    { opacity: 0 },
+    { opacity: 1, duration: quiet ? 0.1 : 0.55 },
+    0,
+  )
+
+  // Одна команда в секунду. При повторе начинаем с единицы.
+  const beat = quiet ? 0.45 : 1
+  for (const n of [1, 2, 3]) {
+    tl.call(() => {
+      digit.textContent = String(n)
+    })
+      .fromTo(
+        command,
+        { opacity: 0, y: quiet ? 0 : 7 },
+        { opacity: 1, y: 0, duration: beat * 0.18 },
+      )
+      .to(command, { opacity: 0, delay: beat * 0.66, duration: beat * 0.16 })
+  }
+  tl.addLabel('assemble')
+    .call(() => {
+      started = true
+    })
+    .to(countdown, { opacity: 0, duration: quiet ? 0.1 : 0.65 })
+    .call(() => {
+      countdown.hidden = true
+    })
+    .to(
+      state,
+      { progress: 1, duration: length, ease: 'sine.inOut' },
+      'assemble',
+    )
     .call(() => {
       heart.hidden = message.hidden = false
       if (!quiet)
